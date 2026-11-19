@@ -9,9 +9,13 @@ from gi.repository import Gtk, Gdk, Gio, XApp
 dir_path = os.path.dirname(os.path.realpath(__file__))
 from xapp.widgets import ListEditor
 
-class ProgramWindow(XApp.GtkWindow):
-	def __init__(self):
-		super().__init__(skip_taskbar_hint=False, title="Cinnamon Command History Editor")
+class Application(Gtk.Application):
+	def do_activate(self):
+		window = ProgramWindow(self)
+
+class ProgramWindow(Gtk.ApplicationWindow):
+	def __init__(self, app):
+		super().__init__(application=app, skip_taskbar_hint=False, title="Cinnamon Command History Editor")
 		self.set_default_size(500, 320)
 		self.set_icon_name("system-settings")
 		self.set_border_width(5)
@@ -30,14 +34,14 @@ class ProgramWindow(XApp.GtkWindow):
 
 		box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
 		box.pack_start(self.history, True, True, 0)
-
 		self.add(box)
-		self.connect("destroy", Gtk.main_quit)
+
 		self.show_all()
 
 	def save_history(self, list, variables):
 		self.cinnamonschema.set_strv("command-history", variables)
+def main():
+	Application().run()
 
 if __name__ == "__main__":
-	window = ProgramWindow()
-	Gtk.main()
+	main()
