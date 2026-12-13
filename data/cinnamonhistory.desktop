@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Cinnamon Command History Editor
+Exec=cinnamonhistory-gtk
+Comment=Edit Cinnamon's command history.
+Icon=system-settings
+Type=Application
+Categories=Preferences;

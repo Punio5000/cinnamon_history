@@ -5,6 +5,9 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk, Gio
 from xapp.widgets import ListEditor
+from xapp.util import l10n
+
+_ = l10n("cinnamonhistory")
 
 class Application(Gtk.Application):
 	def do_activate(self):
@@ -12,7 +15,7 @@ class Application(Gtk.Application):
 
 class ProgramWindow(Gtk.ApplicationWindow):
 	def __init__(self, app):
-		super().__init__(application=app, skip_taskbar_hint=False, title="Cinnamon Command History Editor")
+		super().__init__(application=app, skip_taskbar_hint=False, title=_("Cinnamon Command History Editor"))
 		self.set_default_size(500, 320)
 		self.set_icon_name("system-settings")
 		self.set_border_width(5)
@@ -20,8 +23,8 @@ class ProgramWindow(Gtk.ApplicationWindow):
 
 		self.history = ListEditor()
 		self.history.set_allow_duplicates(False)
-		self.history.set_allow_add(True, "Add command")
-		self.history.set_allow_edit(True, "Edit command")
+		self.history.set_allow_add(True, _("Add command"))
+		self.history.set_allow_edit(True, _("Edit command"))
 		self.history.set_allow_remove(True)
 		self.history.set_sort_function(False)
 		self.history.set_allow_ordering(False)
