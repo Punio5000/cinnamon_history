@@ -1,5 +1,7 @@
 cinnamon-history (1.0.2) stable; urgency=medium
 
-  * Initial Debian Package
+  * Add debian/
+  * Setup meson and translation template
+  * Cleanup code
 
  -- Punio <PunioPuni@protonmail.com>  Sun, 13 Dec 2026 09:47:38 -0500
