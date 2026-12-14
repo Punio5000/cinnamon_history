@@ -7,7 +7,7 @@
     <property name="border-width">5</property>
     <property name="height-request">320</property>
     <property name="icon-name">system-settings</property>
-    <property name="title">Cinnamon Command History Editor</property>
+    <property name="title" translatable="yes">Cinnamon Command History Editor</property>
     <property name="width-request">500</property>
     <child>
       <object class="GtkBox" id="box">
