@@ -8,3 +8,8 @@ i18n.merge_file(
 	install: true,
 	install_dir: join_paths(datadir, 'applications'),
 )
+
+install_data(
+	'window.ui',
+	install_dir: data,
+)

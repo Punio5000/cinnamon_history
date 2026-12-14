@@ -9,7 +9,6 @@ from xapp.util import l10n
 
 dir_path = "@DIR@"
 if not os.path.exists(dir_path):
-    print('ted')
     dir_path = os.path.dirname(__file__) + "/data"
 
 _ = l10n("cinnamonhistory")
