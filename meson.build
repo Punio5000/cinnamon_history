@@ -1,6 +1,6 @@
 project(
 	'cinnamon_history',
-	version : '1.0.2',
+	version : '1.0.3',
 	license : 'GPL-3.0-only',
 	meson_version : '>= 0.57.0'
 )
