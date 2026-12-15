@@ -2,4 +2,5 @@
 
 set -e
 xgettext --keyword=_ --keyword=N_ --output=cinnamonhistory.pot \
-    data/cinnamonhistory.desktop app.py
+    data/cinnamonhistory.desktop data/window.ui \
+     app.py

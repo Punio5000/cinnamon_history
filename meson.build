@@ -11,11 +11,17 @@ bindir = get_option('bindir')
 libdir = get_option('libdir')
 localedir = join_paths(prefix, datadir, 'locale')
 
-install_data(
-	'app.py',
+data = join_paths(prefix, datadir, 'cinnamon_history')
+
+configure_file(
+	input: 'app.py',
+	output: 'cinnamonhistory-gtk',
+	configuration: {
+		'DIR': data
+	},
+	install: true,
 	install_dir: bindir,
 	install_mode: 'rwxr-xr-x',
-	rename: ['cinnamonhistory-gtk'],
 )
 
 subdir('data')

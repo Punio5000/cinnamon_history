@@ -7,18 +7,26 @@ from gi.repository import Gtk, Gio
 from xapp.widgets import ListEditor
 from xapp.util import l10n
 
+dir_path = "@DIR@"
+if not os.path.exists(dir_path):
+    dir_path = os.path.dirname(__file__) + "/data"
+
 _ = l10n("cinnamonhistory")
+
+if not os.path.exists(dir_path + "/window.ui"):
+    print(_("Could not find ui definition file."))
+    exit()
 
 class Application(Gtk.Application):
 	def do_activate(self):
 		window = ProgramWindow(self)
 
+@Gtk.Template.from_file(dir_path + "/window.ui")
 class ProgramWindow(Gtk.ApplicationWindow):
+	__gtype_name__ = "ProgramWindow"
+	box = Gtk.Template.Child()
 	def __init__(self, app):
-		super().__init__(application=app, skip_taskbar_hint=False, title=_("Cinnamon Command History Editor"))
-		self.set_default_size(500, 320)
-		self.set_icon_name("system-settings")
-		self.set_border_width(5)
+		super().__init__(application=app)
 		self.cinnamonschema = Gio.Settings(schema_id="org.cinnamon")
 
 		self.history = ListEditor()
@@ -32,10 +40,7 @@ class ProgramWindow(Gtk.ApplicationWindow):
 		self.history.set_strings(self.cinnamonschema.get_strv("command-history"))
 		self.history.connect("list-changed", self.save_history)
 
-		box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-		box.pack_start(self.history, True, True, 0)
-		self.add(box)
-
+		self.box.pack_start(self.history, True, True, 0)
 		self.show_all()
 
 	def save_history(self, list, variables):
